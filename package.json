@@ -1,0 +1,10 @@
+{
+  "name": "spec-documentation-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:agents": "node skills/spec-documentation/scripts/generate_agents.mjs",
+    "check:agents": "node skills/spec-documentation/scripts/generate_agents.mjs --check"
+  }
+}
