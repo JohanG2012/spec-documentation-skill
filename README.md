@@ -112,12 +112,12 @@ Behavior:
 ### Creates (on need)
 
 ```text
-docs/
+  docs/
   00_INDEX.md
   01_GETTING_STARTED/
   02_ARCHITECTURE/
   03_RULES/
-  04_DECISIONS/
+  04_ADR/
   05_CONTRACTS/
   06_DATA_MODELS/
   07_RUNBOOKS/
@@ -156,7 +156,7 @@ docs/
 - `docs/00_INDEX.md` routing links and change-map guidance.
 - `docs/01_GETTING_STARTED/` setup/env/golden-command docs.
 - `docs/02_ARCHITECTURE/` architecture maps, boundaries, and flow docs.
-- `docs/04_DECISIONS/` ADRs and supersession chains.
+- `docs/04_ADR/` ADRs and supersession chains.
 - `docs/06_DATA_MODELS/` entities, invariants, relationships, and migration policy docs.
 - `docs/07_RUNBOOKS/` operational procedures and rollback guidance.
 - Frontmatter and type-specific metadata for docs using templates.

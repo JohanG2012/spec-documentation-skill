@@ -1,7 +1,7 @@
 ---
 doc_type: reference
 title: "Repository Documentation Index"
-summary: "Canonical map for setup, architecture, rules, decisions, contracts, data models, runbooks, and domains."
+summary: "Canonical map for setup, architecture, rules, ADRs, contracts, data models, runbooks, and domains."
 area: shared
 domain: null
 layers: []
@@ -16,7 +16,7 @@ last_verified: "YYYY-MM-DD"
 - Setup/environment changes -> `docs/01_GETTING_STARTED/`
 - Architecture/boundary changes -> `docs/02_ARCHITECTURE/`
 - Constraint/rule changes -> `docs/03_RULES/`
-- Historical decision context -> `docs/04_DECISIONS/`
+- Historical ADR context -> `docs/04_ADR/`
 - Interface breakage risk -> `docs/05_CONTRACTS/`
 - Data semantics/invariants -> `docs/06_DATA_MODELS/`
 - Operational procedures -> `docs/07_RUNBOOKS/`
@@ -28,7 +28,7 @@ last_verified: "YYYY-MM-DD"
 - [Getting Started](./01_GETTING_STARTED/)
 - [Architecture](./02_ARCHITECTURE/)
 - [Rules](./03_RULES/)
-- [Decisions](./04_DECISIONS/)
+- [ADRs](./04_ADR/)
 - [Contracts](./05_CONTRACTS/)
 - [Data Models](./06_DATA_MODELS/)
 - [Runbooks](./07_RUNBOOKS/)

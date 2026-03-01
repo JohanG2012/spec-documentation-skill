@@ -19,7 +19,7 @@ Canonical lookup map:
 - "What contracts can't I break?" -> `docs/05_CONTRACTS/` (`api/`, `events/`, `storage/`, `ui/`).
 - Data invariants/meaning -> `docs/06_DATA_MODELS/`.
 - Operational recovery/procedures -> `docs/07_RUNBOOKS/`.
-- Historical architecture rationale -> `docs/04_DECISIONS/`.
+- Historical architecture rationale -> `docs/04_ADR/`.
 - Glossary/tooling/non-normative references -> `docs/09_REFERENCE/`.
 
 Discovery precedence:

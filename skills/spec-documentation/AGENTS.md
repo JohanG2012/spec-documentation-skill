@@ -102,7 +102,7 @@ Canonical lookup map:
 - "What contracts can't I break?" -> `docs/05_CONTRACTS/` (`api/`, `events/`, `storage/`, `ui/`).
 - Data invariants/meaning -> `docs/06_DATA_MODELS/`.
 - Operational recovery/procedures -> `docs/07_RUNBOOKS/`.
-- Historical architecture rationale -> `docs/04_DECISIONS/`.
+- Historical architecture rationale -> `docs/04_ADR/`.
 - Glossary/tooling/non-normative references -> `docs/09_REFERENCE/`.
 
 Discovery precedence:
@@ -134,7 +134,7 @@ docs/
   01_GETTING_STARTED/
   02_ARCHITECTURE/
   03_RULES/
-  04_DECISIONS/
+  04_ADR/
   05_CONTRACTS/
   06_DATA_MODELS/
   07_RUNBOOKS/
@@ -154,7 +154,7 @@ Section intent:
 - `01_GETTING_STARTED/`: setup, env, golden commands.
 - `02_ARCHITECTURE/`: boundaries and flow.
 - `03_RULES/`: normative constraints.
-- `04_DECISIONS/`: ADRs.
+- `04_ADR/`: ADRs.
 - `05_CONTRACTS/`: API/event/storage/UI contracts.
 - `06_DATA_MODELS/`: entities, invariants, relationships, and migration policy.
 - `07_RUNBOOKS/`: procedures.
@@ -165,7 +165,7 @@ Required canonical substructure for fast discovery:
 
 - `docs/03_RULES/` must be area-scoped and use `frontend/`, `backend/`, `infra/`, and optional `shared/` for cross-area rules.
 - `docs/05_CONTRACTS/` must be split into `api/`, `events/`, `storage/`, and `ui/`.
-- `docs/04_DECISIONS/` ADR files must use `adr-####-short-title.md` naming.
+- `docs/04_ADR/` ADR files must use `adr-####-short-title.md` naming.
 - `docs/08_DOMAIN/<capability>/` should include `overview.md`, `flows.md`, and links to related contracts/data models/specs.
 - `docs/09_REFERENCE/design-system/` is created only when design-system reference docs are needed.
 
