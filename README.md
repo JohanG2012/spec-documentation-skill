@@ -73,7 +73,7 @@ Behavior:
 - Treats file as spec-like artifact.
 - Migrates content into canonical `docs/` location.
 - Removes original standalone file after successful migration.
-- If the referenced file is a `spec.md` inside a spec folder, it upgrades to folder migration and also migrates sibling artifacts.
+- If the referenced file is a `spec.md` inside a spec folder, it upgrades to folder migration and applies canonical/retirement rules for siblings.
 
 ### 4) Spec folder migration
 
@@ -85,9 +85,12 @@ migrate specs/012-user-auth/
 
 Behavior:
 
-- Migrates `spec`, `research`, `data-model`, `contracts` artifacts.
-- Preserves content intent; only splits when needed for capability/domain placement.
+- Directly migrates only `spec.md`, `data-model.md`, and `contracts/*`.
+- Retires all other files in the spec folder (removed, not copied as-is).
+- Extracts and transforms useful content from retired files into canonical docs when it fits.
+- Preserves technical intent while splitting/translating content into the right destination docs.
 - Keeps canonical destination filename `spec.md` for capability/domain spec docs.
+- Rewrites/removes links so docs do not reference retired or missing files.
 - Removes original spec folder after successful migration.
 
 ### 5) Documentation discovery (find docs)
@@ -158,7 +161,7 @@ docs/
 - `docs/07_RUNBOOKS/` operational procedures and rollback guidance.
 - Frontmatter and type-specific metadata for docs using templates.
 - Canonical naming for migrated capability/domain spec files (`spec.md`).
-- Migration completeness for spec folders (`spec`, `research`, `data-model`, `contracts`).
+- Migration/retirement completeness for spec folders (`spec.md`, `data-model.md`, `contracts/*` migrated directly; other files retired unless transformed).
 - Deprecation markers (`## Deprecated` section and `status: deprecated` when fully deprecated).
 - Cross-links between rules, contracts, ADRs, data models, and domain docs.
 

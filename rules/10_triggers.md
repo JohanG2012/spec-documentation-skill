@@ -15,5 +15,5 @@ Trigger behaviors:
 
 - `post-implementation sync`: inspect changed areas and update/add docs as needed.
 - `standalone file migration`: migrate referenced file content into canonical `docs/` location, then delete source file.
-- `spec-folder migration`: migrate `spec`, `research`, `data-model`, `contracts` artifacts as-is unless split by capability/domain is needed; remove source spec folder after migration.
+- `spec-folder migration`: directly migrate only canonical artifacts (`spec.md`, `data-model.md`, `contracts/*`), retire all other files by default, and transform relevant non-canonical content into canonical docs when it fits.
 - `docs-discovery`: locate and return canonical doc paths for the requested topic; report gaps and expected canonical paths when docs are missing.

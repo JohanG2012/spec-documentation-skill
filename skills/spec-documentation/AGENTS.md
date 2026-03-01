@@ -32,6 +32,7 @@ Read behavior:
 | Type-Specific Frontmatter | `../../rules/40_type_specific_frontmatter.md` |
 | Template Coverage | `../../rules/50_templates.md` |
 | Migration Behavior | `../../rules/60_migration.md` |
+| Documentation Link Integrity | `../../rules/65_link_integrity.md` |
 | Deprecation Handling | `../../rules/70_deprecation.md` |
 | Design System Reference Location | `../../rules/80_design_system_reference.md` |
 | Authoring Quality | `../../rules/90_authoring_quality.md` |
@@ -74,7 +75,7 @@ Trigger behaviors:
 
 - `post-implementation sync`: inspect changed areas and update/add docs as needed.
 - `standalone file migration`: migrate referenced file content into canonical `docs/` location, then delete source file.
-- `spec-folder migration`: migrate `spec`, `research`, `data-model`, `contracts` artifacts as-is unless split by capability/domain is needed; remove source spec folder after migration.
+- `spec-folder migration`: directly migrate only canonical artifacts (`spec.md`, `data-model.md`, `contracts/*`), retire all other files by default, and transform relevant non-canonical content into canonical docs when it fits.
 - `docs-discovery`: locate and return canonical doc paths for the requested topic; report gaps and expected canonical paths when docs are missing.
 
 
@@ -387,24 +388,61 @@ If the referenced file is `spec.md` and its parent appears to be a spec folder
 with sibling artifacts (for example `research.md`, `data-model.md`, `contracts/`):
 
 1. Treat as `spec-folder migration` instead of single-file migration.
-2. Detect and migrate sibling artifacts in the same pass.
+2. Detect sibling artifacts and apply spec-folder migration policy in the same pass.
 3. Remove the original spec folder after successful migration.
 
 ### Spec folder with sibling artifacts
 
-When user points to a spec folder containing siblings like `spec`, `research`, `data-model`, `contracts`:
+When user points to a spec folder containing siblings like `spec`, `research`,
+`data-model`, `contracts`:
 
-1. Migrate all relevant artifacts as-is.
-2. Split only when required to align with capability/domain structure.
-3. Preserve original text intent; do not rewrite technical meaning.
-4. Remove source spec folder after successful migration.
+1. Migrate only canonical artifacts directly:
+   - `spec.md`
+   - `data-model.md`
+   - `contracts/*`
+2. Retire all other files in the source spec folder (remove them from source and do not copy as-is).
+3. If retired files contain useful content that fits canonical docs structure, extract/split/transform that content into the appropriate destination docs.
+4. Preserve technical intent while transforming extracted content.
+5. Remove source spec folder after successful migration.
+6. Update links/references in migrated docs so they do not point to retired or removed files.
 
 Canonical filename expectations during migration:
 
 - Capability/domain-level specification docs should use `spec.md` as filename.
-- Keep sibling artifact names stable when possible (`research.md`,
-  `data-model.md`, `contracts/*`) unless a destination contract requires
-  type-based split.
+- Keep canonical migrated artifact names stable when possible (`spec.md`,
+  `data-model.md`, `contracts/*`) unless destination contract/type rules require
+  split by interface type.
+
+Retired non-canonical files:
+
+- Non-canonical files from spec folders (for example `research.md`,
+  `quickstart.md`, `plan.md`, `tasks.md`) are retired by default.
+- They are not copied over 1:1.
+- Their relevant content may be transformed and merged into canonical docs
+  locations when it improves documentation quality and retrieval.
+- Any links that previously targeted retired files must be removed, rewritten, or
+  redirected to valid canonical docs targets.
+
+
+### Source: `../../rules/65_link_integrity.md`
+
+# Rule: Documentation Link Integrity
+
+This rule ensures documentation links and references stay valid over time.
+
+## Requirement
+
+- Files in `docs/` must not reference files that do not exist.
+- Internal links must be updated whenever files are migrated, renamed, split, or retired.
+- When a source doc is retired, references to it must be:
+  - replaced with a valid canonical destination, or
+  - removed when no canonical replacement exists.
+- Relative links should resolve from the current file location.
+
+## Forbidden
+
+- Leaving dangling links to removed spec folders or retired docs.
+- Keeping stale references to pre-migration filenames when canonical names changed (for example non-`spec.md` spec filenames).
 
 
 ### Source: `../../rules/70_deprecation.md`
@@ -474,8 +512,10 @@ Before completion, verify:
 - Links between rules/contracts/data-model/spec/ADR docs are valid.
 - Deprecation status and deprecated sections are correct.
 - Migrated source artifacts were removed when required.
-- When a referenced `spec.md` was inside a spec folder, sibling artifacts were also migrated (`research`, `data-model`, `contracts`) or explicitly reported missing.
+- When a referenced `spec.md` was inside a spec folder, canonical artifacts (`spec.md`, `data-model.md`, `contracts/*`) were migrated or explicitly reported missing.
+- Non-canonical files in migrated spec folders were retired (not copied as-is), unless their content was transformed into canonical docs.
 - Migrated capability/domain specification docs use canonical filename `spec.md`.
+- Docs links were validated so `docs/` files do not reference missing/removed files.
 - For discovery requests, returned results include concrete canonical doc paths in priority order.
 - For missing docs, expected canonical destination paths are stated.
 - Newly created docs folders are required by the task and contain real documentation content.
